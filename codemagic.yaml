@@ -1,0 +1,30 @@
+workflows:
+  moneta-android:
+    name: MONETA Android APK
+    max_build_duration: 120
+    environment:
+      flutter: stable
+    scripts:
+      - name: Generate Android platform
+        script: flutter create --platforms=android,web --org com.moneta .
+      - name: Install packages
+        script: flutter pub get
+      - name: Build Android APK
+        script: flutter build apk --debug
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
+
+  moneta-web:
+    name: MONETA Web App
+    max_build_duration: 120
+    environment:
+      flutter: stable
+    scripts:
+      - name: Generate Web platform
+        script: flutter create --platforms=web --org com.moneta .
+      - name: Install packages
+        script: flutter pub get
+      - name: Build Web App
+        script: flutter build web --release
+    artifacts:
+      - build/web/**
