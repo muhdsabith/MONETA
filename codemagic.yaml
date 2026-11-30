@@ -1,3 +1,4 @@
+
 workflows:
   moneta-android:
     name: MONETA Android APK
@@ -5,7 +6,9 @@ workflows:
     environment:
       flutter: stable
     scripts:
-      - name: Generate Android platform
+      - name: Extract MONETA project
+        script: unzip -o MONETA_Android_Web_Project.zip -d . -x codemagic.yaml
+      - name: Generate Android and Web platforms
         script: flutter create --platforms=android,web --org com.moneta .
       - name: Install packages
         script: flutter pub get
@@ -20,8 +23,10 @@ workflows:
     environment:
       flutter: stable
     scripts:
-      - name: Generate Web platform
-        script: flutter create --platforms=web --org com.moneta .
+      - name: Extract MONETA project
+        script: unzip -o MONETA_Android_Web_Project.zip -d . -x codemagic.yaml
+      - name: Generate Android and Web platforms
+        script: flutter create --platforms=android,web --org com.moneta .
       - name: Install packages
         script: flutter pub get
       - name: Build Web App
