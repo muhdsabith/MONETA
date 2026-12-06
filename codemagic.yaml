@@ -8,6 +8,8 @@ workflows:
     scripts:
       - name: Extract MONETA project
         script: unzip -o MONETA_Android_Web_Project.zip -d . -x codemagic.yaml
+      - name: Fix Flutter CardTheme compatibility
+        script: python3 -c "from pathlib import Path; p=Path('lib/core/theme.dart'); s=p.read_text(); old='cardTheme: CardTheme('; assert old in s, 'Expected CardTheme declaration not found'; p.write_text(s.replace(old, 'cardTheme: CardThemeData(', 1))"
       - name: Generate Android and Web platforms
         script: flutter create --platforms=android,web --org com.moneta .
       - name: Install packages
@@ -25,6 +27,8 @@ workflows:
     scripts:
       - name: Extract MONETA project
         script: unzip -o MONETA_Android_Web_Project.zip -d . -x codemagic.yaml
+      - name: Fix Flutter CardTheme compatibility
+        script: python3 -c "from pathlib import Path; p=Path('lib/core/theme.dart'); s=p.read_text(); old='cardTheme: CardTheme('; assert old in s, 'Expected CardTheme declaration not found'; p.write_text(s.replace(old, 'cardTheme: CardThemeData(', 1))"
       - name: Generate Android and Web platforms
         script: flutter create --platforms=android,web --org com.moneta .
       - name: Install packages
