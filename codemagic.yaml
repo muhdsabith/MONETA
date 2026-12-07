@@ -1,4 +1,3 @@
-
 workflows:
   moneta-android:
     name: MONETA Android APK
@@ -7,26 +6,28 @@ workflows:
       flutter: stable
     scripts:
       - name: Extract MONETA project
-        script: unzip -o MONETA_Android_Web_Project.zip -d . -x codemagic.yaml
-      - name: Fix Flutter CardTheme compatibility
         script: |
-          python3 - <<'PY'
-          from pathlib import Path
-          path = Path("lib/core/theme.dart")
-          source = path.read_text()
-          old = "cardTheme: CardTheme("
-          if old not in source:
-              raise SystemExit("Expected CardTheme declaration not found")
-          path.write_text(source.replace(old, "cardTheme: CardThemeData(", 1))
-          PY
-      - name: Generate Android and Web platforms
-        script: flutter create --platforms=android,web --org com.moneta .
+          set -e
+          test -f MONETA_Android_Web_Project.zip
+          mkdir -p moneta_project
+          unzip -o MONETA_Android_Web_Project.zip -d moneta_project
+      - name: Generate Android platform
+        script: |
+          set -e
+          cd moneta_project
+          flutter create --platforms=android,web --org com.moneta .
       - name: Install packages
-        script: flutter pub get
+        script: |
+          set -e
+          cd moneta_project
+          flutter pub get
       - name: Build Android APK
-        script: flutter build apk --debug
+        script: |
+          set -e
+          cd moneta_project
+          flutter build apk --release
     artifacts:
-      - build/app/outputs/flutter-apk/*.apk
+      - moneta_project/build/app/outputs/flutter-apk/*.apk
 
   moneta-web:
     name: MONETA Web App
@@ -35,23 +36,25 @@ workflows:
       flutter: stable
     scripts:
       - name: Extract MONETA project
-        script: unzip -o MONETA_Android_Web_Project.zip -d . -x codemagic.yaml
-      - name: Fix Flutter CardTheme compatibility
         script: |
-          python3 - <<'PY'
-          from pathlib import Path
-          path = Path("lib/core/theme.dart")
-          source = path.read_text()
-          old = "cardTheme: CardTheme("
-          if old not in source:
-              raise SystemExit("Expected CardTheme declaration not found")
-          path.write_text(source.replace(old, "cardTheme: CardThemeData(", 1))
-          PY
-      - name: Generate Android and Web platforms
-        script: flutter create --platforms=android,web --org com.moneta .
+          set -e
+          test -f MONETA_Android_Web_Project.zip
+          mkdir -p moneta_project
+          unzip -o MONETA_Android_Web_Project.zip -d moneta_project
+      - name: Generate Web platform
+        script: |
+          set -e
+          cd moneta_project
+          flutter create --platforms=web --org com.moneta .
       - name: Install packages
-        script: flutter pub get
+        script: |
+          set -e
+          cd moneta_project
+          flutter pub get
       - name: Build Web App
-        script: flutter build web --release
+        script: |
+          set -e
+          cd moneta_project
+          flutter build web --release
     artifacts:
-      - build/web/**
+      - moneta_project/build/web/**
