@@ -16,6 +16,11 @@ workflows:
           set -e
           cd moneta_project
           flutter create --platforms=android,web --org com.moneta .
+      - name: Configure Android biometric support
+        script: |
+          set -e
+          cd moneta_project
+          python3 tool/patch_android.py
       - name: Install packages
         script: |
           set -e
